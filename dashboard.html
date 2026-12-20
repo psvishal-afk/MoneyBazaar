@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio, Smart Profile Vault &amp; Controller Dashboard — Money Bazaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span>🏆 Money Bazaar Relationship, Smart Vault &amp; AI Automation Hub | <strong>"Policies that make you rich and pays for you!"</strong></span>
+    <span>Owner &amp; Founder: <strong>Mr. Nilesh Mishra</strong></span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand-box" style="text-decoration:none;">
+      <div class="brand-logo">MB</div>
+      <div>
+        <div class="brand-title">Money Bazaar</div>
+        <div class="brand-tagline">Policies that make you rich and pays for you!</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Financial Superstore</a></li>
+      <li><a href="compare.html">Compare Returns</a></li>
+      <li><a href="calculator.html">Wealth Calculator</a></li>
+      <li><a href="dashboard.html" class="active-nav">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="navAuthSlot" style="display:flex; gap:8px; align-items:center;"></div>
+      <button class="btn-outline" onclick="toggleThemeDrawer()">🎨 25 Themes</button>
+    </div>
+  </header>
+
+  <section class="section-wrap" id="dashboardRoot"></section>
+
+  <footer>
+    <div class="footer-bottom">
+      <span>© 2026 Money Bazaar. Owner &amp; Founder: Mr. Nilesh Mishra — Policies that make you rich and pays for you!</span>
+      <span><a href="index.html" style="color:#fff;">← Back to Home</a></span>
+    </div>
+  </footer>
+
+  <div id="sharedWidgets"></div>
+  <script src="js/themes.js"></script>
+  <script src="js/usp_carousel.js"></script>
+  <script src="js/partner_links.js"></script>
+  <script src="js/auth_and_crm.js"></script>
+  <script src="js/ai_search_engine.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/sanatani_popup.js"></script>
+  <script>
+    let activeClientTab = "portfolio";
+    let activeOwnerTab = "notifications";
+
+    function renderDashboardView() {
+      const root = document.getElementById("dashboardRoot");
+      const session = getActiveSession();
+
+      if (!session) {
+        root.innerHTML = `
+          <div class="compare-panel" style="text-align:center; padding:44px 24px;">
+            <span class="usp-badge">Secure Member &amp; Smart Vault Access</span>
+            <h2 style="margin:12px 0; color:var(--primary);">Sign In to Manage Your Investments, Bill Alerts &amp; Financial Vault</h2>
+            <p style="color:var(--text-muted); max-width:600px; margin:0 auto 22px;">
+              Register or sign in to track all SIPs, SWPs, Secured Credit Cards, Billing Dates, Old Policies, Gold Loans &amp; automated AI reminders.
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openAuthModal('login')">👤 Sign In to Dashboard</button>
+              <button class="btn-outline" onclick="openAuthModal('register')">✨ New Visitor Register (AI Alerts &amp; Wishes)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (session.role === "client") {
+        renderClientPortfolioDashboard(root, session);
+      } else if (session.role === "owner") {
+        renderOwnerControllerDashboard(root, session);
+      }
+    }
+
+    // =========================================================================
+    // CLIENT DASHBOARD: PORTFOLIO + PROFILE UPDATE VAULT + AI REMINDERS
+    // =========================================================================
+    function renderClientPortfolioDashboard(root, session) {
+      const clients = getRegisteredClients();
+      const me = clients.find(c => c.id === session.id) || clients[0];
+      const allRels = getAllRelationships();
+      const myRels = allRels.filter(r => r.clientId === me.id);
+      const myAiAlerts = generateAiAutomationQueue(me.id);
+
+      const totalInvested = myRels.reduce((s, r) => s + (Number(r.amountInvested) || 0), 0);
+      const totalCurrent = myRels.reduce((s, r) => s + (Number(r.currentValue) || 0), 0);
+      const totalMonthly = myRels.reduce((s, r) => s + (Number(r.monthlyCommitment) || 0), 0);
+
+      root.innerHTML = `
+        <div class="section-header">
+          <div>
+            <span class="usp-badge">Client Smart Vault &amp; AI Automation • ID: ${me.id}</span>
+            <h2 style="margin-top:6px;">Welcome, ${me.name}</h2>
+            <p>Manage your active investments, credit card billing dates, old insurance policies, and automated WhatsApp/Email reminders</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="${buildOwnerWhatsAppUrl('Client Support Query from ' + me.name)}" target="_blank" class="btn-outline" style="text-decoration:none; border-color:#16a34a; color:#16a34a;">📲 WhatsApp Owner</a>
+            <button class="btn-primary" onclick="openAddClientRelationshipModal()">+ Add Investment / Loan / Card</button>
+          </div>
+        </div>
+
+        <div class="hero-metrics" style="margin-bottom:20px;">
+          <div class="metric-pill"><strong>₹${totalInvested.toLocaleString("en-IN")}</strong><span>Total Capital / Facility</span></div>
+          <div class="metric-pill"><strong style="color:var(--secondary);">₹${totalCurrent.toLocaleString("en-IN")}</strong><span>Current Portfolio Value</span></div>
+          <div class="metric-pill"><strong>₹${totalMonthly.toLocaleString("en-IN")}/mo</strong><span>Monthly SIP / Bill / EMI</span></div>
+          <div class="metric-pill"><strong>${myAiAlerts.length}</strong><span>Active AI Alerts &amp; Wishes</span></div>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab-btn ${activeClientTab === 'portfolio' ? 'active' : ''}" onclick="activeClientTab='portfolio'; renderDashboardView()">📊 My Relationships (${myRels.length})</button>
+          <button class="modal-tab-btn ${activeClientTab === 'profile' ? 'active' : ''}" onclick="activeClientTab='profile'; renderDashboardView()">📝 Update Profile, Card Billing Dates &amp; Old Policies</button>
+          <button class="modal-tab-btn ${activeClientTab === 'alerts' ? 'active' : ''}" onclick="activeClientTab='alerts'; renderDashboardView()">🔔 Scheduled AI Alerts &amp; Wishes (${myAiAlerts.length})</button>
+        </div>
+
+        <div id="clientTabBody"></div>
+      `;
+
+      const body = document.getElementById("clientTabBody");
+
+      if (activeClientTab === "portfolio") {
+        body.innerHTML = `
+          <div class="compare-panel" style="overflow-x:auto;">
+            <h3 style="color:var(--primary); margin-bottom:12px;">Active Investments, Loans, Credit Cards &amp; Policies</h3>
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Category</th>
+                  <th>Product / Policy Name</th>
+                  <th>Partner Institution</th>
+                  <th>Principal / Limit</th>
+                  <th>Monthly SIP / Bill</th>
+                  <th>Current Value</th>
+                  <th>Next Due</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myRels.map(r => `
+                  <tr>
+                    <td><strong>${r.id}</strong></td>
+                    <td><span class="wealth-pill">${r.category}</span></td>
+                    <td><strong>${r.productName}</strong></td>
+                    <td>${r.partnerProvider}</td>
+                    <td>₹${Number(r.amountInvested).toLocaleString("en-IN")}</td>
+                    <td>₹${Number(r.monthlyCommitment).toLocaleString("en-IN")}/mo</td>
+                    <td style="color:var(--secondary); font-weight:800;">₹${Number(r.currentValue).toLocaleString("en-IN")}</td>
+                    <td>${r.nextDueDate || "Monthly"}</td>
+                    <td>${r.status}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (activeClientTab === "profile") {
+        body.innerHTML = `
+          <div class="compare-panel" style="margin-bottom:20px;">
+            <h3 style="color:var(--primary); margin-bottom:6px;">Personal Profile &amp; Occasion Preferences (For AI Automation Wishes)</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;">Keep your birthday, anniversary, festivals, and contact details updated so our AI Automation sends timely wishes &amp; personalized wealth offers.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+              <div><label style="font-size:0.74rem; font-weight:700;">Full Name</label><input id="profName" value="${me.name || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.74rem; font-weight:700;">WhatsApp / Mobile</label><input id="profPhone" value="${me.whatsapp || me.phone || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.74rem; font-weight:700;">Date of Birth</label><input id="profDob" type="date" value="${me.dob || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.74rem; font-weight:700;">Anniversary Date</label><input id="profAnniv" type="date" value="${me.anniversary || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.74rem; font-weight:700;">City &amp; State</label><input id="profCity" value="${me.city || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.74rem; font-weight:700;">Festivals Celebrated</label><input id="profFestivals" value="${me.festivals || ""}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700; margin:14px 0;">
+              <input id="profConsent" type="checkbox" ${me.consentAlerts !== false ? "checked" : ""} />
+              Enable Automatic WhatsApp &amp; Email Alerts for Bill Due Dates, Policy Renewals &amp; Occasion Wishes
+            </label>
+            <button class="btn-primary" onclick="saveClientProfileUpdates('${me.id}')">💾 Save Profile &amp; Sync With AI Automation</button>
+          </div>
+
+          <!-- CREDIT CARDS & BILLING DATES VAULT -->
+          <div class="compare-panel" style="margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <h3 style="color:var(--primary);">💳 My Credit Cards &amp; Billing Dates Vault</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);">Store your card billing &amp; due dates so Money Bazaar AI reminds you before every due date (zero late fees!).</p>
+              </div>
+              <button class="btn-outline" onclick="openAddCardVaultModal('${me.id}')">+ Add Credit Card</button>
+            </div>
+            <table class="ledger-table">
+              <thead><tr><th>Bank &amp; Card Name</th><th>Billing Date</th><th>Payment Due Date</th><th>Credit Limit</th><th>Typical Bill</th></tr></thead>
+              <tbody>
+                ${(me.creditCards || []).length === 0 ? `<tr><td colspan="5">No credit cards saved yet.</td></tr>` :
+                  (me.creditCards || []).map(c => `<tr><td><strong>${c.bankCard}</strong></td><td>${c.billingDate}</td><td>${c.dueDate}</td><td>${c.creditLimit}</td><td>${c.avgBill}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- OLD INSURANCE POLICIES & PREMIUM VAULT -->
+          <div class="compare-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <h3 style="color:var(--primary);">🛡️ My Old Insurance Policies &amp; Renewal Premium Vault</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);">Record existing LIC, Health, Term, or Motor policies with renewal dates and premium amounts for automatic renewal reminders.</p>
+              </div>
+              <button class="btn-outline" onclick="openAddOldPolicyModal('${me.id}')">+ Add Old Policy</button>
+            </div>
+            <table class="ledger-table">
+              <thead><tr><th>Insurer &amp; Plan Name</th><th>Policy Number</th><th>Premium Amount</th><th>Renewal Due Date</th><th>Sum Assured</th></tr></thead>
+              <tbody>
+                ${(me.oldPolicies || []).length === 0 ? `<tr><td colspan="5">No external policies saved yet.</td></tr>` :
+                  (me.oldPolicies || []).map(p => `<tr><td><strong>${p.insurerPlan}</strong></td><td>${p.policyNo}</td><td>${p.premiumAmt}</td><td>${p.renewalDate}</td><td>${p.sumAssured}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="compare-panel">
+            <h3 style="color:var(--primary); margin-bottom:6px;">🤖 Active AI Automation Reminders, Bill Alerts &amp; Occasion Wishes</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;">These automated alerts are scheduled based on your profile milestones, card billing dates, policy renewals, and Money Bazaar investments.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${myAiAlerts.map(a => `
+                <div style="padding:12px 16px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <div>
+                    <span class="usp-badge">${a.type}</span>
+                    <div style="font-weight:700; font-size:0.88rem; margin-top:6px;">${a.message}</div>
+                  </div>
+                  <span class="wealth-pill">${a.dueDate}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function saveClientProfileUpdates(clientId) {
+      const list = getRegisteredClients();
+      const idx = list.findIndex(c => c.id === clientId);
+      if (idx === -1) return;
+      list[idx].name = document.getElementById("profName").value.trim() || list[idx].name;
+      list[idx].whatsapp = document.getElementById("profPhone").value.trim() || list[idx].whatsapp;
+      list[idx].phone = list[idx].whatsapp;
+      list[idx].dob = document.getElementById("profDob").value;
+      list[idx].anniversary = document.getElementById("profAnniv").value;
+      list[idx].city = document.getElementById("profCity").value.trim();
+      list[idx].festivals = document.getElementById("profFestivals").value.trim();
+      list[idx].consentAlerts = document.getElementById("profConsent").checked;
+      saveRegisteredClients(list);
+      pushOwnerSilentNotification(
+        `Client Profile Updated: ${list[idx].name} (${clientId})`,
+        `Updated DOB: ${list[idx].dob || "N/A"}, Anniversary: ${list[idx].anniversary || "N/A"}, WhatsApp: ${list[idx].whatsapp}. AI Automation schedule refreshed.`,
+        "Profile Sync"
+      );
+      alert("Profile saved! Your AI Automation reminders and wishes have been updated.");
+      renderDashboardView();
+    }
+
+    function openAddCardVaultModal(clientId) {
+      let modal = document.getElementById("uspPolicyModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "uspPolicyModal";
+        modal.className = "policy-modal-backdrop";
+        document.body.appendChild(modal);
+      }
+      modal.innerHTML = `
+        <div class="policy-modal-box" style="max-width:500px;">
+          <div class="modal-top-bar"><h3 style="color:var(--primary);">Add Credit Card &amp; Billing Dates</h3><button class="btn-primary" onclick="closeFullPolicyModal()">✕</button></div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <input id="ccBankName" placeholder="Bank &amp; Card Name (e.g., HDFC Millennia / SBI Cashback)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="ccBillDate" placeholder="Statement Billing Date (e.g., 18th of every month)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="ccDueDate" placeholder="Payment Due Date (e.g., 6th of next month)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="ccLimit" placeholder="Credit Limit (e.g., ₹2,00,000)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="ccAvgBill" placeholder="Typical Monthly Bill Amount (e.g., ₹25,000)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <button class="btn-primary" onclick="saveNewCardVault('${clientId}')">Save Card &amp; Activate Bill Alerts →</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function saveNewCardVault(clientId) {
+      const list = getRegisteredClients();
+      const idx = list.findIndex(c => c.id === clientId);
+      if (idx === -1) return;
+      list[idx].creditCards = list[idx].creditCards || [];
+      const cardObj = {
+        bankCard: document.getElementById("ccBankName").value.trim() || "Credit Card",
+        billingDate: document.getElementById("ccBillDate").value.trim() || "Monthly",
+        dueDate: document.getElementById("ccDueDate").value.trim() || "Monthly Due",
+        creditLimit: document.getElementById("ccLimit").value.trim() || "₹1,00,000",
+        avgBill: document.getElementById("ccAvgBill").value.trim() || "₹15,000"
+      };
+      list[idx].creditCards.push(cardObj);
+      saveRegisteredClients(list);
+      pushOwnerSilentNotification(
+        `New Credit Card Vaulted by ${list[idx].name}`,
+        `${cardObj.bankCard} (Billing: ${cardObj.billingDate}, Due: ${cardObj.dueDate}, Avg Bill: ${cardObj.avgBill}) added for AI reminders.`,
+        "Card Vault Sync"
+      );
+      closeFullPolicyModal();
+      renderDashboardView();
+    }
+
+    function openAddOldPolicyModal(clientId) {
+      let modal = document.getElementById("uspPolicyModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "uspPolicyModal";
+        modal.className = "policy-modal-backdrop";
+        document.body.appendChild(modal);
+      }
+      modal.innerHTML = `
+        <div class="policy-modal-box" style="max-width:500px;">
+          <div class="modal-top-bar"><h3 style="color:var(--primary);">Add Old Insurance Policy &amp; Renewal Reminder</h3><button class="btn-primary" onclick="closeFullPolicyModal()">✕</button></div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <input id="opPlanName" placeholder="Insurer &amp; Policy Name (e.g., LIC Tech Term / Star Health)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="opPolNo" placeholder="Policy Number" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <input id="opPremAmt" placeholder="Premium Amount &amp; Frequency (e.g., ₹24,000 / yr)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <div><label style="font-size:0.74rem; font-weight:700;">Next Renewal Date</label><input id="opRenDate" type="date" style="width:100%; padding:10px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+            <input id="opSumAssured" placeholder="Sum Assured / Cover (e.g., ₹1 Crore)" style="padding:10px; border-radius:9px; border:1px solid var(--border-color);" />
+            <button class="btn-primary" onclick="saveNewOldPolicy('${clientId}')">Save Policy &amp; Activate Renewal Alerts →</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function saveNewOldPolicy(clientId) {
+      const list = getRegisteredClients();
+      const idx = list.findIndex(c => c.id === clientId);
+      if (idx === -1) return;
+      list[idx].oldPolicies = list[idx].oldPolicies || [];
+      const polObj = {
+        insurerPlan: document.getElementById("opPlanName").value.trim() || "Existing Policy",
+        policyNo: document.getElementById("opPolNo").value.trim() || "POL-001",
+        premiumAmt: document.getElementById("opPremAmt").value.trim() || "₹15,000 / yr",
+        renewalDate: document.getElementById("opRenDate").value || "Upcoming",
+        sumAssured: document.getElementById("opSumAssured").value.trim() || "₹10,00,000"
+      };
+      list[idx].oldPolicies.push(polObj);
+      saveRegisteredClients(list);
+      pushOwnerSilentNotification(
+        `Old Policy Vaulted by ${list[idx].name}`,
+        `${polObj.insurerPlan} (${polObj.policyNo}) — Premium: ${polObj.premiumAmt}, Renewal: ${polObj.renewalDate}.`,
+        "Policy Renewal Sync"
+      );
+      closeFullPolicyModal();
+      renderDashboardView();
+    }
+
+    function openAddClientRelationshipModal() {
+      let modal = document.getElementById("uspPolicyModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "uspPolicyModal";
+        modal.className = "policy-modal-backdrop";
+        document.body.appendChild(modal);
+      }
+      modal.innerHTML = `
+        <div class="policy-modal-box" style="max-width:540px;">
+          <div class="modal-top-bar">
+            <h3 style="color:var(--primary);">Log New Investment, Loan, Card or Policy</h3>
+            <button class="btn-primary" onclick="closeFullPolicyModal()">✕</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <select id="newRelCat" style="padding:10px; border-radius:10px; border:1px solid var(--border-color);">
+              <option value="Mutual Fund SIP">Mutual Fund SIP</option>
+              <option value="24K Gold SIP">24K Gold SIP</option>
+              <option value="Credit Card vs FD">Credit Card vs FD</option>
+              <option value="FD / Monthly RD">FD / Monthly RD</option>
+              <option value="Gold Loan">Gold Loan</option>
+              <option value="Shares / Crypto">Shares / FIU Crypto</option>
+              <option value="3-in-1 Wealth + Mediclaim + Life">3-in-1 Wealth + Mediclaim + Life</option>
+            </select>
+            <input id="newRelName" placeholder="Plan / Card / Loan Name" style="padding:10px; border-radius:10px; border:1px solid var(--border-color);" />
+            <input id="newRelPartner" placeholder="Bank / AMC / Insurer" style="padding:10px; border-radius:10px; border:1px solid var(--border-color);" />
+            <input id="newRelAmt" type="number" placeholder="Invested / Loan / FD Amount (₹)" style="padding:10px; border-radius:10px; border:1px solid var(--border-color);" />
+            <input id="newRelMonthly" type="number" placeholder="Monthly SIP / RD / EMI (₹)" style="padding:10px; border-radius:10px; border:1px solid var(--border-color);" />
+            <button class="btn-primary" onclick="submitNewClientRel()">Save to My Portfolio →</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function submitNewClientRel() {
+      const cat = document.getElementById("newRelCat").value;
+      const name = document.getElementById("newRelName").value.trim() || cat;
+      const partner = document.getElementById("newRelPartner").value.trim() || "Money Bazaar Partner";
+      const amt = parseFloat(document.getElementById("newRelAmt").value) || 10000;
+      const mo = parseFloat(document.getElementById("newRelMonthly").value) || 2000;
+      recordClientActivity(cat, name, partner, amt, mo, Math.round(amt * 0.01));
+      closeFullPolicyModal();
+      renderDashboardView();
+    }
+
+    // =========================================================================
+    // OWNER CONTROLLER DASHBOARD (Exclusive to Mr. Nilesh Mishra)
+    // =========================================================================
+    function renderOwnerControllerDashboard(root, session) {
+      const clients = getRegisteredClients();
+      const allRels = getAllRelationships();
+      const flags = getVersionFlags();
+      const ownerProf = getOwnerProfile();
+      const notifs = getOwnerNotifications();
+      const aiQueue = generateAiAutomationQueue(null);
+
+      const totalAum = allRels.reduce((s, r) => s + (Number(r.currentValue) || 0), 0);
+      const totalCommission = allRels.reduce((s, r) => s + (Number(r.ownerCommissionEarned) || 0), 0);
+
+      root.innerHTML = `
+        <div class="section-header">
+          <div>
+            <span class="usp-badge" style="background:var(--accent); color:#111827;">👑 Executive Owner Controller</span>
+            <h2 style="margin-top:6px;">${session.name} — Master CRM, AI Automation &amp; Version Controller</h2>
+            <p>Full visibility into all visitor accounts, card billing dates, old policies, automated alerts/wishes, partner payouts, and version rollback controls</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" onclick="openPartnerIdModal()">⚙️ DSA / ARN / POSP IDs</button>
+            <button class="btn-primary" onclick="logoutAccount()">Lock &amp; Exit Owner Mode</button>
+          </div>
+        </div>
+
+        <div class="hero-metrics" style="margin-bottom:20px;">
+          <div class="metric-pill"><strong>${clients.length}</strong><span>Registered Visitor Accounts</span></div>
+          <div class="metric-pill"><strong>${allRels.length}</strong><span>Active Client Relationships</span></div>
+          <div class="metric-pill"><strong style="color:var(--primary);">₹${totalAum.toLocaleString("en-IN")}</strong><span>Total Tracked Volume</span></div>
+          <div class="metric-pill"><strong style="color:var(--secondary);">₹${totalCommission.toLocaleString("en-IN")}</strong><span>Owner Earned Commission</span></div>
+          <div class="metric-pill"><strong style="color:#dc2626;">${notifs.length}</strong><span>Silent Owner Alerts</span></div>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab-btn ${activeOwnerTab === 'notifications' ? 'active' : ''}" onclick="activeOwnerTab='notifications'; renderDashboardView()">🔔 Silent Owner Alerts &amp; AI Automation (${aiQueue.length})</button>
+          <button class="modal-tab-btn ${activeOwnerTab === 'clients' ? 'active' : ''}" onclick="activeOwnerTab='clients'; renderDashboardView()">👥 Complete Visitor Accounts &amp; Vaults (${clients.length})</button>
+          <button class="modal-tab-btn ${activeOwnerTab === 'relations' ? 'active' : ''}" onclick="activeOwnerTab='relations'; renderDashboardView()">💼 Relationships &amp; Commissions (${allRels.length})</button>
+          <button class="modal-tab-btn ${activeOwnerTab === 'settings' ? 'active' : ''}" onclick="activeOwnerTab='settings'; renderDashboardView()">⏪ Owner Alert Settings &amp; Version Rollback</button>
+        </div>
+
+        <div id="ownerTabBody"></div>
+      `;
+
+      const body = document.getElementById("ownerTabBody");
+
+      if (activeOwnerTab === "notifications") {
+        body.innerHTML = `
+          <div class="compare-panel" style="margin-bottom:20px; border-left:4px solid var(--secondary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <h3 style="color:var(--primary);">🔕 Silent Owner Notification Feed (Synced to ${ownerProf.whatsapp} &amp; ${ownerProf.email})</h3>
+                <p style="font-size:0.78rem; color:var(--text-muted);">Every client registration, profile update, card billing alert, policy renewal, and AI escalation silently notifies you here and routes to your WhatsApp/Email.</p>
+              </div>
+              <button class="btn-outline" onclick="markAllOwnerNotifsRead()">✓ Mark All Read</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:9px; max-height:290px; overflow-y:auto;">
+              ${notifs.map(n => `
+                <div style="padding:10px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <div>
+                    <span class="usp-badge">${n.category}</span> <strong style="margin-left:6px;">${n.title}</strong>
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${n.message}</div>
+                  </div>
+                  <small style="color:var(--text-muted);">${n.timestamp}</small>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="compare-panel">
+            <h3 style="color:var(--primary); margin-bottom:6px;">🤖 AI Automation Engine — Client Wishes, Bill Reminders &amp; Renewal Queue</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">Dispatch any automated wish or renewal alert directly to the client's WhatsApp/Email while logging a silent copy to your Owner Dashboard.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${aiQueue.map((ev, i) => `
+                <div style="padding:12px 14px; background:var(--bg-page); border:1px solid var(--border-color); border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <div style="flex:1; min-width:240px;">
+                    <span class="wealth-pill">${ev.type}</span> <strong style="margin-left:6px;">${ev.clientName}</strong> <small>(${ev.dueDate})</small>
+                    <div style="font-size:0.8rem; color:var(--text-main); margin-top:5px;">${ev.message}</div>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <a href="https://wa.me/${(ev.contact.match(/[0-9]{10,12}/) || ['918369200198'])[0]}?text=${encodeURIComponent(ev.message)}" target="_blank" onclick="pushOwnerSilentNotification('AI Alert Sent to ${ev.clientName}', '${ev.type}: ${ev.message}', 'Dispatched')" class="btn-primary" style="text-decoration:none; background:#16a34a; font-size:0.76rem; padding:7px 12px;">
+                      📲 Send WhatsApp + Copy Owner
+                    </a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (activeOwnerTab === "clients") {
+        body.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            ${clients.map(c => `
+              <div class="compare-panel">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border-color); padding-bottom:12px; margin-bottom:12px;">
+                  <div>
+                    <span class="usp-badge">${c.id} • ${c.kycStatus}</span>
+                    <h3 style="color:var(--primary); margin-top:6px;">${c.name}</h3>
+                    <div style="font-size:0.82rem; color:var(--text-muted);">
+                      📧 ${c.email} &nbsp;|&nbsp; 📱 ${c.whatsapp || c.phone} &nbsp;|&nbsp; 📍 ${c.city || "India"}
+                    </div>
+                  </div>
+                  <div style="text-align:right; font-size:0.8rem;">
+                    <div>🎂 <strong>DOB:</strong> ${c.dob || "Not set"} &nbsp;|&nbsp; 💍 <strong>Anniversary:</strong> ${c.anniversary || "Not set"}</div>
+                    <div>🪔 <strong>Festivals:</strong> ${c.festivals || "All Major"}</div>
+                    <div>🔔 <strong>AI Alerts Consent:</strong> ${c.consentAlerts !== false ? "✅ Active" : "❌ Opted Out"}</div>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <div style="background:var(--bg-surface-alt); padding:12px; border-radius:12px;">
+                    <strong style="color:var(--primary); font-size:0.84rem;">💳 Vaulted Credit Cards &amp; Billing Dates</strong>
+                    <ul style="margin-top:6px; padding-left:18px; font-size:0.8rem;">
+                      ${(c.creditCards || []).length === 0 ? "<li>None recorded</li>" : (c.creditCards || []).map(cc => `<li><strong>${cc.bankCard}</strong> — Bill: ${cc.billingDate}, Due: ${cc.dueDate} (${cc.avgBill})</li>`).join("")}
+                    </ul>
+                  </div>
+                  <div style="background:var(--bg-surface-alt); padding:12px; border-radius:12px;">
+                    <strong style="color:var(--primary); font-size:0.84rem;">🛡️ Vaulted Old Insurance Policies &amp; Premiums</strong>
+                    <ul style="margin-top:6px; padding-left:18px; font-size:0.8rem;">
+                      ${(c.oldPolicies || []).length === 0 ? "<li>None recorded</li>" : (c.oldPolicies || []).map(op => `<li><strong>${op.insurerPlan}</strong> (${op.policyNo}) — ${op.premiumAmt}, Renewal: ${op.renewalDate}</li>`).join("")}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (activeOwnerTab === "relations") {
+        body.innerHTML = `
+          <div class="compare-panel" style="overflow-x:auto;">
+            <h3 style="color:var(--primary); margin-bottom:12px;">Master Client Relationships &amp; Owner Commission Controller</h3>
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Client</th>
+                  <th>Category</th>
+                  <th>Product / Policy</th>
+                  <th>Volume / Limit</th>
+                  <th>Owner Commission</th>
+                  <th>Status Controller</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${allRels.map((r, idx) => `
+                  <tr>
+                    <td><strong>${r.id}</strong></td>
+                    <td>${r.clientName} <small>(${r.clientId})</small></td>
+                    <td><span class="wealth-pill">${r.category}</span></td>
+                    <td><strong>${r.productName}</strong><br><small>${r.partnerProvider}</small></td>
+                    <td>₹${Number(r.currentValue).toLocaleString("en-IN")}</td>
+                    <td style="color:var(--secondary); font-weight:800;">+₹${Number(r.ownerCommissionEarned).toLocaleString("en-IN")}</td>
+                    <td>
+                      <select onchange="updateRelationshipStatusByOwner(${idx}, this.value)" style="padding:6px; border-radius:8px; border:1px solid var(--border-color); font-size:0.78rem;">
+                        <option value="${r.status}" selected>${r.status}</option>
+                        <option value="Approved &amp; Active">Approved &amp; Active</option>
+                        <option value="Commission Credited">Commission Credited</option>
+                        <option value="Under KYC Verification">Under KYC Verification</option>
+                      </select>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <!-- OWNER NOTIFICATION DESTINATION PROFILE -->
+          <div class="compare-panel" style="margin-bottom:20px;">
+            <h3 style="color:var(--primary); margin-bottom:6px;">📲 Owner Silent Alert Destination Profile (WhatsApp &amp; Email)</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Configure the WhatsApp number and Email address where silent copies of all visitor registrations, renewal alerts, and chatbot escalations are sent.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div><label style="font-size:0.75rem; font-weight:700;">Owner WhatsApp Number (with Country Code)</label><input id="ownWaInput" value="${ownerProf.whatsapp}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+              <div><label style="font-size:0.75rem; font-weight:700;">Owner Alert Email Address</label><input id="ownMailInput" value="${ownerProf.email}" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border-color);" /></div>
+            </div>
+            <button class="btn-primary" onclick="updateOwnerContactSettings()">💾 Save Owner Alert Channels</button>
+          </div>
+
+          <!-- EXCLUSIVE OWNER VERSION & ROLLBACK CONTROLLER -->
+          <div class="compare-panel" style="border:2px solid var(--accent);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+              <div>
+                <h3 style="color:var(--primary);">⏪ Exclusive Owner Version &amp; Feature Rollback Controller</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Strictly visible only inside Mr. Nilesh Mishra's Owner Dashboard.</p>
+              </div>
+              <span class="wealth-pill">Current State: ${flags.activeVersionLabel}</span>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+              <button class="btn-outline" onclick="applyOwnerPresetRollback('v1')">Rollback to v1.0</button>
+              <button class="btn-outline" onclick="applyOwnerPresetRollback('v2')">Rollback to v2.0</button>
+              <button class="btn-outline" onclick="applyOwnerPresetRollback('v3')">Rollback to v3.0</button>
+              <button class="btn-primary" onclick="applyOwnerPresetRollback('v6')">Restore Full v6.0</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+              <label style="padding:10px; background:var(--bg-surface-alt); border-radius:10px; display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700;">
+                <input type="checkbox" ${flags.enableV2UspCarousel ? "checked" : ""} onchange="toggleIndividualVersionFlag('enableV2UspCarousel', this.checked)" />
+                v2.0 KBC &amp; 3-Gen USP Carousel
+              </label>
+              <label style="padding:10px; background:var(--bg-surface-alt); border-radius:10px; display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700;">
+                <input type="checkbox" ${flags.enableV3SanataniDrawer ? "checked" : ""} onchange="toggleIndividualVersionFlag('enableV3SanataniDrawer', this.checked)" />
+                v3.0 Left SANATANI V Drawer
+              </label>
+              <label style="padding:10px; background:var(--bg-surface-alt); border-radius:10px; display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700;">
+                <input type="checkbox" ${flags.enableV4FinancialSuperstore ? "checked" : ""} onchange="toggleIndividualVersionFlag('enableV4FinancialSuperstore', this.checked)" />
+                v4.0 Financial Superstore
+              </label>
+              <label style="padding:10px; background:var(--bg-surface-alt); border-radius:10px; display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700;">
+                <input type="checkbox" ${flags.enableV5AiSearchAndClientPortal ? "checked" : ""} onchange="toggleIndividualVersionFlag('enableV5AiSearchAndClientPortal', this.checked)" />
+                v5.0–v6.0 AI Automation &amp; CRM
+              </label>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateOwnerContactSettings() {
+      const prof = getOwnerProfile();
+      prof.whatsapp = document.getElementById("ownWaInput").value.trim() || "918369200198";
+      prof.email = document.getElementById("ownMailInput").value.trim() || "nilesh@moneybazaar.in";
+      saveOwnerProfile(prof);
+      alert("Owner WhatsApp & Email alert channels updated!");
+      renderDashboardView();
+    }
+
+    function markAllOwnerNotifsRead() {
+      const list = getOwnerNotifications().map(n => ({ ...n, read: true }));
+      localStorage.setItem(MB_OWNER_NOTIFS_KEY, JSON.stringify(list));
+      updateNavbarAuthUI();
+      renderDashboardView();
+    }
+
+    function toggleIndividualVersionFlag(key, val) {
+      const flags = getVersionFlags();
+      flags[key] = val;
+      flags.activeVersionLabel = "Custom Owner Configuration";
+      saveVersionFlags(flags);
+      renderDashboardView();
+    }
+
+    function applyOwnerPresetRollback(preset) {
+      const flags = getVersionFlags();
+      if (preset === "v1") {
+        flags.activeVersionLabel = "v1.0 (Core + 25 Themes)";
+        flags.enableV2UspCarousel = false;
+        flags.enableV3SanataniDrawer = false;
+        flags.enableV4FinancialSuperstore = false;
+        flags.enableV5AiSearchAndClientPortal = false;
+      } else if (preset === "v2") {
+        flags.activeVersionLabel = "v2.0 (+ KBC & 3-Gen Carousel)";
+        flags.enableV2UspCarousel = true;
+        flags.enableV3SanataniDrawer = false;
+        flags.enableV4FinancialSuperstore = false;
+        flags.enableV5AiSearchAndClientPortal = false;
+      } else if (preset === "v3") {
+        flags.activeVersionLabel = "v3.0 (+ SANATANI V Drawer)";
+        flags.enableV2UspCarousel = true;
+        flags.enableV3SanataniDrawer = true;
+        flags.enableV4FinancialSuperstore = false;
+        flags.enableV5AiSearchAndClientPortal = false;
+      } else {
+        flags.activeVersionLabel = "v6.0 (All Features Live)";
+        flags.enableV2UspCarousel = true;
+        flags.enableV3SanataniDrawer = true;
+        flags.enableV4FinancialSuperstore = true;
+        flags.enableV5AiSearchAndClientPortal = true;
+      }
+      saveVersionFlags(flags);
+      renderDashboardView();
+    }
+
+    function updateRelationshipStatusByOwner(index, newStatus) {
+      const list = getAllRelationships();
+      if (list[index]) {
+        list[index].status = newStatus;
+        saveAllRelationships(list);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderDashboardView);
+  </script>
+</body>
+</html>

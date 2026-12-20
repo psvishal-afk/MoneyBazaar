@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth & SWP Calculator — Money Bazaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span>🏆 India's Wealth-First Policy Marketplace | <strong>"Policies that make you rich and pays for you!"</strong></span>
+    <span>Owner & Founder: <strong>Mr. Nilesh Mishra</strong></span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand-box" style="text-decoration:none;">
+      <div class="brand-logo">MB</div>
+      <div>
+        <div class="brand-title">Money Bazaar</div>
+        <div class="brand-tagline">Policies that make you rich and pays for you!</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Financial Superstore</a></li>
+      <li><a href="compare.html">Compare Returns</a></li>
+      <li><a href="calculator.html" class="active-nav">Wealth Calculator</a></li>
+      <li><a href="founder.html">Founder's Vision</a></li>
+      <li><a href="dashboard.html">Portfolio Tracker</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="navAuthSlot" style="display:flex; gap:8px; align-items:center;"></div>
+      <button class="btn-outline" onclick="toggleThemeDrawer()">🎨 25 Themes</button>
+      <button class="btn-primary" onclick="toggleAdvisorChat()">🤖 AI Policy Advisor</button>
+    </div>
+  </header>
+
+  <section class="section-wrap">
+    <div class="section-header">
+      <div>
+        <h2>Money Bazaar KBC & 3-Generation SWP Simulator</h2>
+        <p>Calculate your SIP corpus and perpetual monthly SWP retirement income</p>
+      </div>
+      <span class="wealth-pill" id="activeThemeLabel">Active Theme: 01. Royal FinTech Blue</span>
+    </div>
+
+    <div class="compare-panel" style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+      <div>
+        <label style="font-weight:700; font-size:0.88rem;">Monthly SIP Contribution (₹)</label>
+        <input type="range" id="sipRange" min="2000" max="50000" step="1000" value="5000" style="width:100%; margin:10px 0 18px;" oninput="updateFullCalc()" />
+
+        <label style="font-weight:700; font-size:0.88rem;">Accumulation Tenure (Years)</label>
+        <input type="range" id="yrRange" min="10" max="35" step="1" value="25" style="width:100%; margin:10px 0 18px;" oninput="updateFullCalc()" />
+
+        <label style="font-weight:700; font-size:0.88rem;">Expected Wealth Fund IRR (%)</label>
+        <input type="range" id="irrRange" min="10" max="16" step="0.5" value="14" style="width:100%; margin:10px 0;" oninput="updateFullCalc()" />
+      </div>
+
+      <div class="hero-promo-card">
+        <span class="promo-tag">Projected KBC Corpus & Monthly SWP</span>
+        <h3 id="bigPayoutDisplay">₹1.36 Crore</h3>
+        <p id="calcSummaryText">Investing ₹5,000/mo for 25 yrs @ 14.0% IRR -> Generates ₹88,400/mo Lifelong SWP while principal keeps growing!</p>
+        <button class="btn-primary" style="background:var(--accent); color:#111827;" onclick="openFullPolicyModal('vamsha-kalpa-3gen')">
+          Inspect 3-Generation Dynasty Charts →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bottom">
+      <span>© 2026 Money Bazaar. Owner & Founder: Mr. Nilesh Mishra — Policies that make you rich and pays for you!</span>
+      <span><a href="index.html" style="color:#fff;">← Back to Home</a></span>
+    </div>
+  </footer>
+
+  <div id="sharedWidgets"></div>
+  <script src="js/themes.js"></script>
+  <script src="js/usp_carousel.js"></script>
+  <script src="js/partner_links.js"></script>
+  <script src="js/auth_and_crm.js"></script>
+  <script src="js/ai_search_engine.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/sanatani_popup.js"></script>
+  <script>
+    function updateFullCalc() {
+      const m = parseFloat(document.getElementById('sipRange').value);
+      const y = parseInt(document.getElementById('yrRange').value, 10);
+      const irr = parseFloat(document.getElementById('irrRange').value) / 100;
+      const n = y * 12;
+      const r = irr / 12;
+      const fv = m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      const crores = (fv / 10000000).toFixed(2);
+      const monthlySwp = Math.round((fv * 0.078) / 12).toLocaleString('en-IN');
+      document.getElementById('bigPayoutDisplay').textContent = `₹${crores} Crore`;
+      document.getElementById('calcSummaryText').textContent =
+        `Investing ₹${m.toLocaleString('en-IN')}/mo for ${y} yrs @ ${(irr*100).toFixed(1)}% IRR -> Generates ₹${monthlySwp}/mo Lifelong SWP while principal keeps growing!`;
+    }
+    updateFullCalc();
+  </script>
+</body>
+</html>

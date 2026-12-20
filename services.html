@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Superstore — Credit Cards vs FD, Gold Loan, CIBIL, Gold &amp; MF SIP | Money Bazaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span>🏆 India's Wealth-First Policy &amp; Financial Superstore | <strong>"Policies that make you rich and pays for you!"</strong></span>
+    <span>Owner &amp; Founder: <strong>Mr. Nilesh Mishra</strong></span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand-box" style="text-decoration:none;">
+      <div class="brand-logo">MB</div>
+      <div>
+        <div class="brand-title">Money Bazaar</div>
+        <div class="brand-tagline">Policies that make you rich and pays for you!</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active-nav">Financial Superstore</a></li>
+      <li><a href="compare.html">Compare Returns</a></li>
+      <li><a href="calculator.html">Wealth Calculator</a></li>
+      <li><a href="founder.html">Founder's Vision</a></li>
+      <li><a href="dashboard.html">Portfolio Tracker</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="navAuthSlot" style="display:flex; gap:8px; align-items:center;"></div>
+      <button class="btn-outline" onclick="toggleThemeDrawer()">🎨 25 Themes</button>
+      <button class="btn-primary" onclick="toggleAdvisorChat()">🤖 AI Policy Advisor</button>
+    </div>
+  </header>
+
+  
+  <!-- FINANCIAL SUPERSTORE (v4.0 — WITH INSTANT ROLLBACK TOGGLE) -->
+  <section class="section-wrap mb-superstore-module" id="financial-superstore">
+    <div class="section-header">
+      <div>
+        <h2>🏦 Money Bazaar Financial Superstore (Zero-Cost Authentic Partner Marketplace)</h2>
+        <p>Credit Cards vs FD • FD &amp; Monthly RD • Shares &amp; FIU Crypto • Gold Loan • 4-Bureau CIBIL • 24K Gold SIP • Mutual Fund SIP</p>
+      </div>
+      
+    </div>
+
+    
+
+    <div class="modal-tabs" id="superstoreTabs"></div>
+    <div class="superstore-grid" id="superstoreGrid"></div>
+
+    <!-- Instant Gold Loan & Organised Monthly RD Calculators -->
+    <div class="mini-tools-row">
+      <div class="mini-tool-box">
+        <h4 style="color:var(--primary); margin-bottom:6px;">⚱️ Instant Gold Loan Value Estimator</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Calculate 30-minute doorstep loan eligibility on 22K gold jewellery</p>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="number" id="glGrams" value="50" min="5" oninput="runQuickSuperstoreCalculators()" style="width:110px; padding:8px; border-radius:8px; border:1px solid var(--border-color);" />
+          <span style="font-size:0.8rem; font-weight:700;">Grams</span>
+          <strong id="glOutput" style="color:var(--secondary); font-size:0.9rem; margin-left:auto;">Eligible 30-Min Loan: ₹2,92,500</strong>
+        </div>
+      </div>
+
+      <div class="mini-tool-box">
+        <h4 style="color:var(--primary); margin-bottom:6px;">📅 Organised Monthly Savings (Recurring Deposit / RD)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Guaranteed fixed-return monthly RD vault (@ 8.25% p.a.)</p>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="number" id="rdMonthly" value="5000" min="500" oninput="runQuickSuperstoreCalculators()" style="width:110px; padding:8px; border-radius:8px; border:1px solid var(--border-color);" />
+          <select id="rdYears" onchange="runQuickSuperstoreCalculators()" style="padding:8px; border-radius:8px; border:1px solid var(--border-color);">
+            <option value="3">3 Yrs</option>
+            <option value="5" selected>5 Yrs</option>
+            <option value="10">10 Yrs</option>
+          </select>
+          <strong id="rdOutput" style="color:var(--secondary); font-size:0.9rem; margin-left:auto;">Guaranteed RD Maturity: ₹3,73,656</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="compliance-note">
+      <strong>Regulatory &amp; Partner Transparency Disclosure:</strong> Money Bazaar (Owned &amp; Founded by Mr. Nilesh Mishra) operates as an authorized digital referral, DSA, POSP, and AMFI-guided distribution facilitator. All applications and investments are executed directly on RBI, SEBI, AMFI, IRDAI, and FIU-IND regulated partner platforms. Mutual Fund, Equity, and Digital Asset investments are subject to market risks.
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-bottom">
+      <span>© 2026 Money Bazaar. Owner &amp; Founder: Mr. Nilesh Mishra — Policies that make you rich and pays for you!</span>
+      <span><a href="index.html" style="color:#fff;">← Back to Home</a></span>
+    </div>
+  </footer>
+
+  <div id="sharedWidgets"></div>
+  <script src="js/themes.js"></script>
+  <script src="js/usp_carousel.js"></script>
+  <script src="js/partner_links.js"></script>
+  <script src="js/auth_and_crm.js"></script>
+  <script src="js/ai_search_engine.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/sanatani_popup.js"></script>
+</body>
+</html>

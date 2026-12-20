@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Bazaar — Policies that make you rich and pays for you!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span>🏆 India's Wealth-First Policy Marketplace | <strong>"Policies that make you rich and pays for you!"</strong></span>
+    <span>Owner & Founder: <strong>Mr. Nilesh Mishra</strong></span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand-box" style="text-decoration:none;">
+      <div class="brand-logo">MB</div>
+      <div>
+        <div class="brand-title">Money Bazaar</div>
+        <div class="brand-tagline">Policies that make you rich and pays for you!</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active-nav">Home</a></li>
+      <li><a href="services.html">Financial Superstore</a></li>
+      <li><a href="compare.html">Compare Returns</a></li>
+      <li><a href="calculator.html">Wealth Calculator</a></li>
+      <li><a href="founder.html">Founder's Vision</a></li>
+      <li><a href="dashboard.html">Portfolio Tracker</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div id="navAuthSlot" style="display:flex; gap:8px; align-items:center;"></div>
+      <button class="btn-outline" onclick="toggleThemeDrawer()">🎨 25 Themes</button>
+      <button class="btn-primary" onclick="toggleAdvisorChat()">🤖 AI Policy Advisor</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">✨ Curated by Mr. Nilesh Mishra • IRDAI 2026 Compliant Plans</div>
+        <h1>Don't Just Insure — Choose <span>Policies That Make You Rich</span> & Pay You Back!</h1>
+        <p class="hero-sub">
+          Compare 50+ high-yield <strong>KBC Crorepati SIP+SWP Packs</strong>, <strong>3-Generation Dynasty Wealth Plans</strong>, and <strong>3-in-1 Wealth + Mediclaim + Life Cover</strong> bundles on <strong>Money Bazaar</strong>.
+        </p>
+
+        
+        <!-- AI-ENABLED VISITOR SEARCH ENGINE BOT -->
+        <div style="position:relative; margin:16px 0 20px; max-width:580px;">
+          <div style="display:flex; align-items:center; background:var(--bg-surface); border:2px solid var(--primary); border-radius:14px; padding:6px 8px; box-shadow:var(--card-shadow);">
+            <span style="padding:0 10px; font-size:1.1rem;">🔍</span>
+            <input type="text" id="aiVisitorSearchInput" oninput="runAiSiteSearch(this.value)" placeholder="AI Search: Ask 'KBC retirement', '3-gen wealth', 'Card vs FD', 'Gold Loan', 'CIBIL'..." style="flex:1; border:none; outline:none; background:transparent; color:var(--text-main); font-size:0.88rem; padding:8px 4px;" />
+            <button class="btn-primary" style="padding:8px 14px; font-size:0.8rem;" onclick="runAiSiteSearch(document.getElementById('aiVisitorSearchInput').value)">AI Search</button>
+          </div>
+          <div id="aiSearchResultsBox" style="display:none; position:absolute; top:56px; left:0; right:0; background:var(--bg-surface); border:1.5px solid var(--primary); border-radius:14px; box-shadow:0 20px 45px rgba(0,0,0,0.22); z-index:1200; max-height:360px; overflow-y:auto;"></div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#premium-usps" class="btn-primary" style="text-decoration:none; padding:13px 24px; font-size:0.95rem;">
+            Explore KBC & 3-Gen Dynasty Packs ↓
+          </a>
+          <button class="btn-outline" style="padding:13px 20px; font-size:0.95rem;" onclick="toggleThemeDrawer()">
+            Customize Theme & Fonts (25 Styles)
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <strong>14.8% p.a.</strong>
+            <span>Avg. Tax-Free Wealth Return</span>
+          </div>
+          <div class="metric-pill">
+            <strong>3-Gen SWP</strong>
+            <span>Perpetual Dynasty Income</span>
+          </div>
+          <div class="metric-pill">
+            <strong>3-in-1 Shield</strong>
+            <span>Wealth + Mediclaim + Life</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSTANT WEALTH + POLICY CALCULATOR -->
+      <div class="hero-promo-card">
+        <span class="promo-tag">Money Bazaar Wealth Engine</span>
+        <h3>Calculate How Much Your Policy Pays You</h3>
+        <p>See guaranteed maturity payouts + life cover in 10 seconds.</p>
+        <div class="quick-calc-box">
+          <select id="calcGoal">
+            <option value="kbc">KBC SIP + SWP Retirement</option>
+            <option value="dynasty">Vamsha-Kalpa 3-Gen Dynasty</option>
+            <option value="3in1">3-in-1 Wealth + Mediclaim + Life</option>
+          </select>
+          <input type="number" id="calcMonthly" value="5000" min="500" placeholder="Monthly ₹" />
+          <select id="calcYears">
+            <option value="15">15 Years Horizon</option>
+            <option value="20">20 Years Horizon</option>
+            <option value="25" selected>25 Years Horizon</option>
+          </select>
+          <input type="text" id="calcOutput" readonly value="Est. Payout: ₹1.33 Crore" style="font-weight:700; background:#fff;" />
+          <button onclick="runWealthCalc()">Calculate My Rich Return</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM USP AUTO-SCROLLING 3-CARD FLIP CAROUSEL -->
+  <section class="section-wrap" id="premium-usps">
+    <div class="section-header">
+      <div>
+        <h2>🌟 Signature Money Bazaar Wealth & Protection Packs (Premium USPs)</h2>
+        <p>Auto-scrolling showcase (3 cards visible) • <strong>Hover to pause</strong> • <strong>1st Click flips summary</strong> • <strong>2nd Click opens full Periodic, Growth & SWP Charts</strong></p>
+      </div>
+      <span class="wealth-pill" id="activeThemeLabel">Active Theme: 01. Royal FinTech Blue</span>
+    </div>
+
+    <div class="usp-carousel-shell" id="uspCarouselShell">
+      <div class="usp-track" id="uspTrack"></div>
+    </div>
+  </section>
+
+  <!-- POLICY BAZAAR STYLE PRODUCT CATEGORIES -->
+  <section class="section-wrap" id="products" style="padding-top:10px;">
+    <div class="section-header">
+      <div>
+        <h2>Explore All Wealth & Protection Categories</h2>
+        <p>Click any category to compare live insurer plans on Money Bazaar</p>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="policy-card" onclick="openFullPolicyModal('kbc-retire')">
+        <span class="policy-discount">₹5k/mo → ₹1.76 Cr</span>
+        <div class="policy-icon">🏆</div>
+        <h4>KBC Retire Pack</h4>
+        <span>SIP + Lifelong SWP</span>
+      </div>
+
+      <div class="policy-card" onclick="openFullPolicyModal('vamsha-kalpa-3gen')">
+        <span class="policy-discount">3-Generation Wealth</span>
+        <div class="policy-icon">👑</div>
+        <h4>Vamsha-Kalpa Trust</h4>
+        <span>Perpetual Family SWP</span>
+      </div>
+
+      <div class="policy-card" onclick="openFullPolicyModal('aarogya-kavach-3in1')">
+        <span class="policy-discount">3-in-1 All-Inbuilt</span>
+        <div class="policy-icon">🛡️</div>
+        <h4>Aarogya-Kavach</h4>
+        <span>Wealth + Mediclaim + Life</span>
+      </div>
+
+      <div class="policy-card" onclick="openFullPolicyModal('swasthya-samriddhi-plus')">
+        <span class="policy-discount">Zero-Claim Bonus</span>
+        <div class="policy-icon">💎</div>
+        <h4>Swasthya-Samriddhi</h4>
+        <span>OPD + Hospital + Wealth</span>
+      </div>
+
+      <div class="policy-card" onclick="openFullPolicyModal('bal-samrajya-crorepati')">
+        <span class="policy-discount">100% SIP Waiver</span>
+        <div class="policy-icon">🎓</div>
+        <h4>Bal-Samrajya Plan</h4>
+        <span>Child Crorepati + Shield</span>
+      </div>
+
+      <a href="compare.html" class="policy-card" style="text-decoration:none; color:inherit;">
+        <span class="policy-discount">50+ Insurers</span>
+        <div class="policy-icon">📊</div>
+        <h4>Compare All Plans</h4>
+        <span>Direct zero-fee quotes</span>
+      </a>
+    </div>
+  </section>
+
+  
+  <!-- FINANCIAL SUPERSTORE (v4.0 — WITH INSTANT ROLLBACK TOGGLE) -->
+  <section class="section-wrap mb-superstore-module" id="financial-superstore">
+    <div class="section-header">
+      <div>
+        <h2>🏦 Money Bazaar Financial Superstore (Zero-Cost Authentic Partner Marketplace)</h2>
+        <p>Credit Cards vs FD • FD &amp; Monthly RD • Shares &amp; FIU Crypto • Gold Loan • 4-Bureau CIBIL • 24K Gold SIP • Mutual Fund SIP</p>
+      </div>
+      
+    </div>
+
+    
+
+    <div class="modal-tabs" id="superstoreTabs"></div>
+    <div class="superstore-grid" id="superstoreGrid"></div>
+
+    <!-- Instant Gold Loan & Organised Monthly RD Calculators -->
+    <div class="mini-tools-row">
+      <div class="mini-tool-box">
+        <h4 style="color:var(--primary); margin-bottom:6px;">⚱️ Instant Gold Loan Value Estimator</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Calculate 30-minute doorstep loan eligibility on 22K gold jewellery</p>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="number" id="glGrams" value="50" min="5" oninput="runQuickSuperstoreCalculators()" style="width:110px; padding:8px; border-radius:8px; border:1px solid var(--border-color);" />
+          <span style="font-size:0.8rem; font-weight:700;">Grams</span>
+          <strong id="glOutput" style="color:var(--secondary); font-size:0.9rem; margin-left:auto;">Eligible 30-Min Loan: ₹2,92,500</strong>
+        </div>
+      </div>
+
+      <div class="mini-tool-box">
+        <h4 style="color:var(--primary); margin-bottom:6px;">📅 Organised Monthly Savings (Recurring Deposit / RD)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Guaranteed fixed-return monthly RD vault (@ 8.25% p.a.)</p>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="number" id="rdMonthly" value="5000" min="500" oninput="runQuickSuperstoreCalculators()" style="width:110px; padding:8px; border-radius:8px; border:1px solid var(--border-color);" />
+          <select id="rdYears" onchange="runQuickSuperstoreCalculators()" style="padding:8px; border-radius:8px; border:1px solid var(--border-color);">
+            <option value="3">3 Yrs</option>
+            <option value="5" selected>5 Yrs</option>
+            <option value="10">10 Yrs</option>
+          </select>
+          <strong id="rdOutput" style="color:var(--secondary); font-size:0.9rem; margin-left:auto;">Guaranteed RD Maturity: ₹3,73,656</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="compliance-note">
+      <strong>Regulatory &amp; Partner Transparency Disclosure:</strong> Money Bazaar (Owned &amp; Founded by Mr. Nilesh Mishra) operates as an authorized digital referral, DSA, POSP, and AMFI-guided distribution facilitator. All applications and investments are executed directly on RBI, SEBI, AMFI, IRDAI, and FIU-IND regulated partner platforms. Mutual Fund, Equity, and Digital Asset investments are subject to market risks.
+    </div>
+  </section>
+
+  <!-- FOUNDER SPOTLIGHT -->
+  <section class="section-wrap">
+    <div class="founder-card">
+      <div class="founder-info">
+        <span class="role">Owner & Founder — Money Bazaar</span>
+        <h3>Mr. Nilesh Mishra</h3>
+        <p class="founder-quote">
+          "Traditional policies only pay when something goes wrong. At <strong>Money Bazaar</strong>, our mission is simple: <em>Policies that make you rich and pays for you!</em> Whether through our KBC Retirement SIP+SWP pack, the 3-Generation Vamsha-Kalpa Dynasty Trust, or our 3-in-1 Wealth + Mediclaim + Life plans, every rupee works to make your family financially independent forever."
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-outline" style="padding:12px 20px;" onclick="openFullPolicyModal('vamsha-kalpa-3gen')">View 3-Gen Dynasty Charts</button>
+        <button class="btn-primary" style="padding:12px 22px;" onclick="toggleThemeDrawer()">🎨 Switch 25 Themes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3 style="margin-bottom:6px;">Money Bazaar</h3>
+        <p style="font-size:0.86rem; opacity:0.9;">Policies that make you rich and pays for you!</p>
+      </div>
+      <div>
+        <strong>Leadership</strong>
+        <p style="font-size:0.86rem; opacity:0.9;">Owner & Founder: Mr. Nilesh Mishra</p>
+      </div>
+      <div>
+        <strong>Multipage Navigation</strong>
+        <p style="font-size:0.84rem; opacity:0.85;">
+          <a href="index.html" style="color:#fff;">Home</a> •
+          <a href="compare.html" style="color:#fff;">Compare</a> •
+          <a href="calculator.html" style="color:#fff;">Calculator</a> •
+          <a href="founder.html" style="color:#fff;">Founder</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Money Bazaar. Owned & Founded by Mr. Nilesh Mishra. All Rights Reserved.</span>
+      <span>Persistent 25-Theme Storage + Premium USP Flip Carousel + AI Policy Advisor</span>
+    </div>
+  </footer>
+
+  <div id="sharedWidgets"></div>
+
+  <script src="js/themes.js"></script>
+  <script src="js/usp_carousel.js"></script>
+  <script src="js/partner_links.js"></script>
+  <script src="js/auth_and_crm.js"></script>
+  <script src="js/ai_search_engine.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/sanatani_popup.js"></script>
+</body>
+</html>
