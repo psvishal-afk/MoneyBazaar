@@ -52,6 +52,7 @@
   <script src="js/auth_and_crm.js"></script>
   <script src="js/ai_search_engine.js"></script>
   <script src="js/advisor.js"></script>
+  <script src="js/business_comm_bot.js"></script>
   <script src="js/sanatani_popup.js"></script>
   <script>
     let activeClientTab = "portfolio";
@@ -442,6 +443,7 @@
 
         <div class="modal-tabs">
           <button class="modal-tab-btn ${activeOwnerTab === 'notifications' ? 'active' : ''}" onclick="activeOwnerTab='notifications'; renderDashboardView()">🔔 Silent Owner Alerts &amp; AI Automation (${aiQueue.length})</button>
+          <button class="modal-tab-btn ${activeOwnerTab === 'commbot' ? 'active' : ''}" onclick="activeOwnerTab='commbot'; renderDashboardView()">📲 Business Comm Bot (WhatsApp)</button>
           <button class="modal-tab-btn ${activeOwnerTab === 'clients' ? 'active' : ''}" onclick="activeOwnerTab='clients'; renderDashboardView()">👥 Complete Visitor Accounts &amp; Vaults (${clients.length})</button>
           <button class="modal-tab-btn ${activeOwnerTab === 'relations' ? 'active' : ''}" onclick="activeOwnerTab='relations'; renderDashboardView()">💼 Relationships &amp; Commissions (${allRels.length})</button>
           <button class="modal-tab-btn ${activeOwnerTab === 'settings' ? 'active' : ''}" onclick="activeOwnerTab='settings'; renderDashboardView()">⏪ Owner Alert Settings &amp; Version Rollback</button>
@@ -452,7 +454,11 @@
 
       const body = document.getElementById("ownerTabBody");
 
-      if (activeOwnerTab === "notifications") {
+      if (activeOwnerTab === "commbot") {
+        if (typeof renderBusinessCommBotTab === "function") {
+          renderBusinessCommBotTab(body);
+        }
+      } else if (activeOwnerTab === "notifications") {
         body.innerHTML = `
           <div class="compare-panel" style="margin-bottom:20px; border-left:4px solid var(--secondary);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
